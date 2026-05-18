@@ -1,0 +1,443 @@
+{
+  "info": {
+    "name": "E-Learning SMK Rangas API",
+    "description": "API Collection for Android E-Learning Application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student1\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"tanggal_lahir\": \"2006-01-15\",\n  \"jenis_kelamin\": \"laki-laki\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Johnny\",\n  \"last_name\": \"Smith\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jurusan",
+      "item": [
+        {
+          "name": "Get All Jurusans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/jurusans",
+              "host": ["{{base_url}}"],
+              "path": ["jurusans"]
+            }
+          }
+        },
+        {
+          "name": "Create Jurusan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_jurusan\": \"Teknik Mesin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/jurusans",
+              "host": ["{{base_url}}"],
+              "path": ["jurusans"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kelas",
+      "item": [
+        {
+          "name": "Get All Kelas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kelas",
+              "host": ["{{base_url}}"],
+              "path": ["kelas"]
+            }
+          }
+        },
+        {
+          "name": "Get Single Kelas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kelas/1",
+              "host": ["{{base_url}}"],
+              "path": ["kelas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mapel",
+      "item": [
+        {
+          "name": "Get All Mapels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mapels",
+              "host": ["{{base_url}}"],
+              "path": ["mapels"]
+            }
+          }
+        },
+        {
+          "name": "Get Mapel with Materis",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mapels/1",
+              "host": ["{{base_url}}"],
+              "path": ["mapels", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Materi",
+      "item": [
+        {
+          "name": "Get All Materis",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/materis?status=published",
+              "host": ["{{base_url}}"],
+              "path": ["materis"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "published"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Materi Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/materis/1",
+              "host": ["{{base_url}}"],
+              "path": ["materis", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kuis",
+      "item": [
+        {
+          "name": "Get All Kuis",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kuis?status=published",
+              "host": ["{{base_url}}"],
+              "path": ["kuis"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "published"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Kuis with Soals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kuis/1",
+              "host": ["{{base_url}}"],
+              "path": ["kuis", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Soals for Kuis",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kuis/1/soals",
+              "host": ["{{base_url}}"],
+              "path": ["kuis", "1", "soals"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Soal",
+      "item": [
+        {
+          "name": "Get All Soals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/soals",
+              "host": ["{{base_url}}"],
+              "path": ["soals"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nilai",
+      "item": [
+        {
+          "name": "Get All Nilais",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/nilais",
+              "host": ["{{base_url}}"],
+              "path": ["nilais"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Nilais",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/nilais/siswa/5",
+              "host": ["{{base_url}}"],
+              "path": ["nilais", "siswa", "5"]
+            }
+          }
+        },
+        {
+          "name": "Submit Kuis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"siswa_id\": 5,\n  \"jawaban\": {\n    \"1\": \"B\",\n    \"2\": \"C\",\n    \"3\": \"A\"\n  },\n  \"durasi_pengerjaan\": \"35 menit\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/kuis/1/submit",
+              "host": ["{{base_url}}"],
+              "path": ["kuis", "1", "submit"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
